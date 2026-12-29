@@ -37,6 +37,16 @@ bumped automatically after each release by the CI workflow.
 | `/keycloak/` | `webprotege-keycloak:8080` | |
 | `/kibana/` | `kibana:5601` | Served under the `/kibana` base path |
 
+## Running behind a TLS-terminating proxy
+
+The outer proxy must overwrite `X-Forwarded-Proto` (and `X-Forwarded-Port`, if
+it sends one); this image passes them on to the services.  If
+`X-Forwarded-Port` is absent, port 443 is assumed for `https`.  Without an
+outer proxy, the scheme and port of the request itself are used.
+
+Because these headers are trusted, publish port 80 only to the outer proxy
+(e.g. bind it to `127.0.0.1`).
+
 ## Deployment
 
 See the [webprotege-deploy README](../webprotege-deploy/README.md).
